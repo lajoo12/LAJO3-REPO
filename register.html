@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- Left brand panel -->
+  <div class="panel">
+    <div class="brand"><span class="dot"></span>AccessPoint</div>
+    <div>
+      <h1>Create an account in under a minute.</h1>
+      <p class="lede">Fill in your details below. Every field is checked as you type, so you'll know right away if something needs fixing.</p>
+    </div>
+    <div class="foot-note">Already registered? Use the sign-in page with the demo credentials.</div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="form-side">
+    <div class="form-wrap">
+      <h2>Create account</h2>
+      <p class="sub">This is a client-side demo — no data leaves your browser.</p>
+
+      <div id="registerBanner" class="banner success-banner">Account details look good! (This demo does not store accounts — try signing in with the demo credentials instead.)</div>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="fullname">Full name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Juan Dela Cruz">
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="regpassword">Password</label>
+          <input type="password" id="regpassword" name="regpassword" placeholder="At least 6 characters">
+        </div>
+        <div class="field">
+          <label for="confirmpassword">Confirm password</label>
+          <input type="password" id="confirmpassword" name="confirmpassword" placeholder="Re-enter your password">
+        </div>
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+
+      <div class="alt-action">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script>
+  $(document).ready(function () {
+    $("#registerForm").validate({
+      rules: {
+        fullname: { required: true, minlength: 2 },
+        email: { required: true, email: true },
+        regpassword: { required: true, minlength: 6 },
+        confirmpassword: { required: true, minlength: 6, equalTo: "#regpassword" }
+      },
+      messages: {
+        fullname: { required: "Please enter your full name.", minlength: "Name must be at least 2 characters." },
+        email: { required: "Please enter your email address.", email: "Enter a valid email address." },
+        regpassword: { required: "Please create a password.", minlength: "Password must be at least 6 characters." },
+        confirmpassword: {
+          required: "Please confirm your password.",
+          equalTo: "Passwords do not match."
+        }
+      },
+      errorElement: "label",
+      submitHandler: function () {
+        $("#registerBanner").addClass("show");
+        // In a real app this is where you'd send data to a server.
+        return false;
+      }
+    });
+  });
+</script>
+</body>
+</html>

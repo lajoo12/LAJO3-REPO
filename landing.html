@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landing Page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="landing">
+  <div class="landing-card">
+    <div class="dot">✓</div>
+    <h1 id="welcomeMsg">Welcome!</h1>
+    <p>You're signed in. This page is only reachable after a successful login.</p>
+    <a href="#" id="logoutBtn" class="btn-ghost">Log out</a>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  $(document).ready(function () {
+    // Guard: bounce back to login if there's no active session
+    if (sessionStorage.getItem("isLoggedIn") !== "true") {
+      window.location.href = "login.html";
+      return;
+    }
+
+    const username = sessionStorage.getItem("username") || "friend";
+    $("#welcomeMsg").text("Welcome, " + username + "!");
+
+    $("#logoutBtn").on("click", function (e) {
+      e.preventDefault();
+      sessionStorage.removeItem("isLoggedIn");
+      sessionStorage.removeItem("username");
+      window.location.href = "login.html";
+    });
+  });
+</script>
+</body>
+</html>

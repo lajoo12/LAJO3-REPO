@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- Left brand panel -->
+  <div class="panel">
+    <div class="brand"><span class="dot"></span>AccessPoint</div>
+    <div>
+      <h1>Welcome back. Your account is right where you left it.</h1>
+      <p class="lede">Sign in with your account to reach your personal landing page. New here? Registration takes less than a minute.</p>
+    </div>
+    <div class="foot-note">Demo credentials — username: <strong>admin</strong> · password: <strong>12345</strong></div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="form-side">
+    <div class="form-wrap">
+      <h2>Sign in</h2>
+      <p class="sub">Enter your credentials to continue.</p>
+
+      <div id="loginBanner" class="banner error-banner">Incorrect username or password. Please try again.</div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="admin">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary">Sign in</button>
+      </form>
+
+      <div class="alt-action">
+        Don't have an account? <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script>
+  // Static credentials used for this assessment
+  const STATIC_USERNAME = "admin";
+  const STATIC_PASSWORD = "12345";
+
+  $(document).ready(function () {
+    $("#loginForm").validate({
+      rules: {
+        username: { required: true, minlength: 3 },
+        password: { required: true, minlength: 5 }
+      },
+      messages: {
+        username: { required: "Please enter your username.", minlength: "Username must be at least 3 characters." },
+        password: { required: "Please enter your password.", minlength: "Password must be at least 5 characters." }
+      },
+      errorElement: "label",
+      submitHandler: function (form) {
+        const enteredUser = $("#username").val().trim();
+        const enteredPass = $("#password").val().trim();
+
+        if (enteredUser === STATIC_USERNAME && enteredPass === STATIC_PASSWORD) {
+          // Save a lightweight session flag + display name for the landing page
+          sessionStorage.setItem("isLoggedIn", "true");
+          sessionStorage.setItem("username", enteredUser);
+          window.location.href = "landing.html";
+        } else {
+          $("#loginBanner").addClass("show");
+        }
+        return false; // prevent actual form submission
+      }
+    });
+
+    // Hide the error banner as soon as the user edits a field again
+    $("#username, #password").on("input", function () {
+      $("#loginBanner").removeClass("show");
+    });
+  });
+</script>
+</body>
+</html>
